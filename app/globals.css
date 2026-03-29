@@ -1,26 +1,218 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f2ef;
+  --foreground: #231815;
+  --surface: rgba(255, 250, 248, 0.78);
+  --surface-strong: rgba(255, 250, 248, 0.92);
+  --border: rgba(84, 50, 43, 0.11);
+  --border-strong: rgba(84, 50, 43, 0.16);
+  --accent: #bf5c7a;
+  --accent-strong: #9b385c;
+  --muted: #6c5b57;
+  --nav-bg: #f8f2ef;
+  --shadow: 0 28px 80px rgba(125, 88, 84, 0.12);
+  --soft-shadow: 0 18px 45px rgba(125, 88, 84, 0.12);
+}
+
+html.dark {
+  --background: #180f13;
+  --foreground: #f9eef1;
+  --surface: rgba(37, 22, 29, 0.82);
+  --surface-strong: rgba(37, 22, 29, 0.94);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --accent: #f6a1b8;
+  --accent-strong: #ffc2d2;
+  --muted: #d3bcc4;
+  --nav-bg: #180f13;
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+  --soft-shadow: 0 18px 45px rgba(0, 0, 0, 0.26);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(191, 92, 122, 0.2), transparent 34%),
+    radial-gradient(circle at top right, rgba(249, 201, 182, 0.3), transparent 28%),
+    var(--background);
+  color: var(--foreground);
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.12)),
+    var(--background);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(15, 118, 110, 0.22);
+}
+
+.glass-panel {
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.hero-shell {
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.95), transparent 30%),
+    linear-gradient(135deg, rgba(255, 240, 236, 0.95), rgba(252, 231, 239, 0.85));
+  box-shadow: var(--shadow);
+}
+
+html.dark .hero-shell {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 30%),
+    linear-gradient(135deg, rgba(44, 27, 35, 0.95), rgba(65, 32, 46, 0.92));
+}
+
+.feature-card,
+.editorial-card {
+  background: var(--surface-strong);
+  box-shadow: var(--shadow);
+}
+
+.editorial-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.prose-shell {
+  font-family: var(--font-serif), serif;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.95;
+}
+
+.prose-shell > * {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.prose-shell h2,
+.prose-shell h3,
+.prose-shell h4 {
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+
+.prose-shell h2 {
+  font-size: 2rem;
+}
+
+.prose-shell h3 {
+  font-size: 1.5rem;
+}
+
+.prose-shell p,
+.prose-shell li,
+.prose-shell blockquote {
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+}
+
+.prose-shell a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose-shell ul,
+.prose-shell ol {
+  padding-left: 1.4rem;
+}
+
+.prose-shell li + li {
+  margin-top: 0.65rem;
+}
+
+.prose-shell blockquote {
+  margin-left: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+}
+
+.prose-shell code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.375rem;
+}
+
+.prose-shell pre {
+  overflow-x: auto;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.prose-shell pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.prose-shell img {
+  width: 100%;
+  border-radius: 1rem;
+}
+
+.prose-shell .heading-anchor {
+  opacity: 0;
+  margin-left: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  transition: opacity 180ms ease;
+}
+
+.prose-shell h2:hover .heading-anchor,
+.prose-shell h3:hover .heading-anchor,
+.prose-shell h4:hover .heading-anchor {
+  opacity: 1;
+}
+
+.prose-shell hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+@media (max-width: 640px) {
+  .prose-shell {
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .prose-shell h2 {
+    font-size: 1.65rem;
+  }
 }
