@@ -2,6 +2,8 @@
 
 A modern markdown-powered blog built with Next.js App Router, TypeScript, and Tailwind CSS.
 
+For the complete editor guide, see [BLOG_UPLOAD_GUIDE.md](./BLOG_UPLOAD_GUIDE.md).
+
 ## Run locally
 
 ```bash
